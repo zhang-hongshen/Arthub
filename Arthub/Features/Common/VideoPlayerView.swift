@@ -151,10 +151,10 @@ extension VideoPlayerView {
                 .offset(x: previewImageOffsetX)
 
             PlaybackControlView()
-                .overlay {
-                    GeometryReader { proxy in
-                        Color.clear.onAppear { controlsHeight = proxy.size.height }
-                    }
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.size.height
+                } action: { height in
+                    controlsHeight = height
                 }
         }
         .safeAreaPadding()

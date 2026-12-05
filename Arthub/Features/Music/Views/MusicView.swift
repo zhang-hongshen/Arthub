@@ -16,13 +16,12 @@ struct MusicView: View {
         self.viewModel = viewModel ?? MusicViewModel()
     }
 
-    private var frameMinSize: CGSize = .init(width: 600, height: 400)
-
     var body: some View {
         @Bindable var viewModel = viewModel
         return MainView()
-            .frame(minWidth: frameMinSize.width,
-                   minHeight: frameMinSize.height)
+            #if os(macOS)
+            .frame(minWidth: 600, minHeight: 400)
+            #endif
             .focusEffect()
             .toolbar { ToolbarItems() }
             .searchable(text: $viewModel.searchText, placement: .automatic)

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A0201010000000000000005 /* AppUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0201010000000000000004 /* AppUpdates.swift */; };
+		7A0201010000000000000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; platformFilter = macos; productRef = 7A0201010000000000000003 /* Sparkle */; };
 		D1A1060E000000000000000E /* MatroskaSubtitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A1060E0000000000000004 /* MatroskaSubtitles.swift */; };
 		D1A1060E000000000000000D /* DialogueResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A1060E0000000000000003 /* DialogueResults.swift */; };
 		D1A1060E000000000000000C /* EmbeddedSubtitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A1060E0000000000000002 /* EmbeddedSubtitles.swift */; };
@@ -29,7 +31,6 @@
 		701A461D2B923A6A008D7578 /* LyricsDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701A461C2B923A6A008D7578 /* LyricsDetail.swift */; };
 		701A46232B94329D008D7578 /* TVShowPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701A46222B94329D008D7578 /* TVShowPlayerView.swift */; };
 		70564C282B97129100D6159E /* DevicePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70564C272B97129100D6159E /* DevicePickerView.swift */; };
-		70564C342B97855E00D6159E /* UIDevice+.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70564C332B97855E00D6159E /* UIDevice+.swift */; };
 		7057CD50308C843E00AE66A9 /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = 7057CD4F308C843E00AE66A9 /* MCP */; };
 		705BD9222B71F830004CED50 /* Comparable+.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705BD9212B71F830004CED50 /* Comparable+.swift */; };
 		705DF6E22B6C9F76006D9726 /* ArthubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705DF6E12B6C9F76006D9726 /* ArthubApp.swift */; };
@@ -151,6 +152,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7A0201010000000000000004 /* AppUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
 		D1A1060E0000000000000004 /* MatroskaSubtitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MatroskaSubtitles.swift; path = ../Dialogue/MatroskaSubtitles.swift; sourceTree = "<group>"; };
 		D1A1060E0000000000000003 /* DialogueResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DialogueResults.swift; path = ../Dialogue/DialogueResults.swift; sourceTree = "<group>"; };
 		D1A1060E0000000000000002 /* EmbeddedSubtitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EmbeddedSubtitles.swift; path = ../Dialogue/EmbeddedSubtitles.swift; sourceTree = "<group>"; };
@@ -171,7 +173,6 @@
 		701A461C2B923A6A008D7578 /* LyricsDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsDetail.swift; sourceTree = "<group>"; };
 		701A46222B94329D008D7578 /* TVShowPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVShowPlayerView.swift; sourceTree = "<group>"; };
 		70564C272B97129100D6159E /* DevicePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicePickerView.swift; sourceTree = "<group>"; };
-		70564C332B97855E00D6159E /* UIDevice+.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIDevice+.swift"; sourceTree = "<group>"; };
 		705BD9212B71F830004CED50 /* Comparable+.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Comparable+.swift"; sourceTree = "<group>"; };
 		705DF6DE2B6C9F76006D9726 /* Arthub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Arthub.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		705DF6E12B6C9F76006D9726 /* ArthubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArthubApp.swift; sourceTree = "<group>"; };
@@ -270,6 +271,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A0201010000000000000001 /* Sparkle in Frameworks */,
 				70DF83242B86262E00352A16 /* DequeModule in Frameworks */,
 				70C2ED4B2B88B27000989895 /* Collections in Frameworks */,
 				709F08F52B84BFDC00935B72 /* TMDb in Frameworks */,
@@ -435,14 +437,6 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		70564C352B97858400D6159E /* UIKit */ = {
-			isa = PBXGroup;
-			children = (
-				70564C332B97855E00D6159E /* UIDevice+.swift */,
-			);
-			path = UIKit;
-			sourceTree = "<group>";
-		};
 		705DF6D52B6C9F76006D9726 = {
 			isa = PBXGroup;
 			children = (
@@ -470,6 +464,7 @@
 				70760E262D4F9FB90064CCEC /* Models */,
 				705DF6EC2B6C9F77006D9726 /* Arthub.entitlements */,
 				705DF6E12B6C9F76006D9726 /* ArthubApp.swift */,
+				7A0201010000000000000004 /* AppUpdates.swift */,
 				705DF6E72B6C9F77006D9726 /* Assets.xcassets */,
 				70AB1C0E2EA0000000000001 /* AppIcon.icon */,
 				70707C242B80587A00BE1932 /* Components */,
@@ -516,7 +511,6 @@
 			isa = PBXGroup;
 			children = (
 				709D91582BA0A0C800232D1C /* CoreImage */,
-				70564C352B97858400D6159E /* UIKit */,
 				70BCAD2E2B8A47B400C60D23 /* TMDb */,
 				707578222B820FE50019A254 /* AVFoundation */,
 				70E2AE642B80C0FD0085E8EE /* SwiftUI */,
@@ -686,6 +680,7 @@
 			);
 			name = Arthub;
 			packageProductDependencies = (
+				7A0201010000000000000003 /* Sparkle */,
 				709F08F42B84BFDC00935B72 /* TMDb */,
 				70DF83232B86262E00352A16 /* DequeModule */,
 				70C2ED4A2B88B27000989895 /* Collections */,
@@ -766,6 +761,7 @@
 			);
 			mainGroup = 705DF6D52B6C9F76006D9726;
 			packageReferences = (
+				7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				709F08F32B84BFDC00935B72 /* XCRemoteSwiftPackageReference "TMDb" */,
 				70DF831B2B86214E00352A16 /* XCRemoteSwiftPackageReference "swift-collections" */,
 				7057CD4E308C843E00AE66A9 /* XCRemoteSwiftPackageReference "swift-sdk" */,
@@ -885,7 +881,6 @@
 				7075B5802B8DE1A400757230 /* MusicOrder.swift in Sources */,
 				70A15B982B8F0A1900B8ACE7 /* TVSeasonDetail.swift in Sources */,
 				709F08FA2B85A7C800935B72 /* Artist.swift in Sources */,
-				70564C342B97855E00D6159E /* UIDevice+.swift in Sources */,
 				705DF72E2B6C9FB9006D9726 /* MoviePlayerView.swift in Sources */,
 				707261D22B6FD71500F82D58 /* Album.swift in Sources */,
 				70A15B962B8F090900B8ACE7 /* TVShowDetail.swift in Sources */,
@@ -899,6 +894,7 @@
 				70CE605A2BAC66ED00A2D0B0 /* Image+.swift in Sources */,
 				701123362B847C77002BB21E /* PersonDetailView.swift in Sources */,
 				705DF6E22B6C9F76006D9726 /* ArthubApp.swift in Sources */,
+				7A0201010000000000000005 /* AppUpdates.swift in Sources */,
 				70C041712B9A1A3B004A8101 /* MovieListView.swift in Sources */,
 				701653AA2BA804CF00688241 /* TVShowsViewModel.swift in Sources */,
 				705DF7302B6C9FB9006D9726 /* VideoPlayer.swift in Sources */,
@@ -1101,7 +1097,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Arthub/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_UILaunchStoryboardName = Content;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				INFOPLIST_KEY_UIStatusBarHidden = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1140,7 +1137,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Arthub/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_UILaunchStoryboardName = Content;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				INFOPLIST_KEY_UIStatusBarHidden = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1286,6 +1284,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
 		7057CD4E308C843E00AE66A9 /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/modelcontextprotocol/swift-sdk";
@@ -1313,6 +1319,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		7A0201010000000000000003 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
 		7057CD4F308C843E00AE66A9 /* MCP */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7057CD4E308C843E00AE66A9 /* XCRemoteSwiftPackageReference "swift-sdk" */;

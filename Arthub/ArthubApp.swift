@@ -11,7 +11,9 @@ import TMDb
 
 @main
 struct ArthubApp: App {
-    @State private var state =  WindowState()
+    #if os(macOS)
+    private let appUpdates = AppUpdates()
+    #endif
     @State private var videoPlayer: ArthubVideoPlayer
     @State private var audioPlayer: ArthubAudioPlayer
     @State private var musicViewModel: MusicViewModel
@@ -59,7 +61,6 @@ struct ArthubApp: App {
 #endif
         }
         .modelContainer(WatchProgressStore.shared.container)
-        .environment(state)
         .environment(videoPlayer)
         .environment(audioPlayer)
         .environment(musicViewModel)
@@ -67,6 +68,11 @@ struct ArthubApp: App {
         #if !os(tvOS)
         .windowResizability(.contentMinSize)
         .commands {
+            #if os(macOS)
+            CommandGroup(after: .appInfo) {
+                AppUpdateMenu(updates: appUpdates)
+            }
+            #endif
             SidebarCommands()
             ToolbarCommands()
             InspectorCommands()

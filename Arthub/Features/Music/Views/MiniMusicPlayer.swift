@@ -23,10 +23,18 @@ struct MiniMusicPlayer: View {
     private let artworkSize: CGFloat = 40
 
     var body: some View {
-        HStack(spacing: 18) {
-            TransportControls()
-            NowPlayingView()
-            AccessoryControls()
+        ViewThatFits(in: .horizontal) {
+            playerRow(showsSecondaryControls: true)
+            playerRow(showsSecondaryControls: false)
+
+            VStack(spacing: 8) {
+                NowPlayingView()
+                HStack {
+                    TransportControls(showsSecondaryControls: false)
+                    Spacer(minLength: 8)
+                    AccessoryControls()
+                }
+            }
         }
         .buttonStyle(.borderless)
         .padding(.leading, 20)
@@ -37,6 +45,14 @@ struct MiniMusicPlayer: View {
         .padding(.horizontal, 16)
         .padding(.bottom, 12)
     }
+
+    private func playerRow(showsSecondaryControls: Bool) -> some View {
+        HStack(spacing: 18) {
+            TransportControls(showsSecondaryControls: showsSecondaryControls)
+            NowPlayingView()
+            AccessoryControls()
+        }
+    }
 }
 
 // MARK: Transport
@@ -44,7 +60,7 @@ struct MiniMusicPlayer: View {
 extension MiniMusicPlayer {
 
     @ViewBuilder
-    func TransportControls() -> some View {
+    func TransportControls(showsSecondaryControls: Bool) -> some View {
         HStack(spacing: 14) {
             if showsSecondaryControls {
                 Button(action: player.toggleShuffle) {
@@ -90,14 +106,6 @@ extension MiniMusicPlayer {
         }
         .foregroundStyle(.primary)
     }
-
-    private var showsSecondaryControls: Bool {
-        #if os(iOS)
-        !UIDevice.isIPhone
-        #else
-        true
-        #endif
-    }
 }
 
 // MARK: Now Playing
@@ -130,7 +138,7 @@ extension MiniMusicPlayer {
             }
             .frame(height: artworkSize)
         }
-        .frame(minWidth: 160, maxWidth: .infinity)
+        .frame(minWidth: 0, idealWidth: 160, maxWidth: .infinity)
     }
 
     private var subtitle: String {

@@ -24,11 +24,9 @@ struct MusicPlayer: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
 
-    private let frameMinSize = CGSize(width: 600, height: 450)
-
     var body: some View {
         GeometryReader { proxy in
-            if proxy.size.width < 700 {
+            if proxy.size.width < 700 || proxy.size.height < 400 {
                 CompactLayout(proxy.size)
             } else {
                 RegularLayout(proxy.size)
@@ -36,8 +34,9 @@ struct MusicPlayer: View {
         }
         .animation(.snappy, value: lyricsPresented)
         .background { Backdrop() }
-        .frame(minWidth: frameMinSize.width,
-               minHeight: frameMinSize.height)
+        #if os(macOS)
+        .frame(minWidth: 600, minHeight: 450)
+        #endif
         .navigationTitle("")
         .navigationBarBackButtonHidden()
         .toolbar { ToolbarItems() }
@@ -145,7 +144,7 @@ extension MusicPlayer {
     /// One column: the artwork, or a small one above the lyrics, with the controls below.
     @ViewBuilder
     func CompactLayout(_ size: CGSize) -> some View {
-        let width = min(size.width - 48, 520)
+        let width = (size.width - 48).clamp(to: 0...520)
         let scale = width / 360
         VStack(spacing: 0) {
             if lyricsPresented {

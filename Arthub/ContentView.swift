@@ -7,9 +7,7 @@
 
 import SwiftUI
 import SwiftData
-#if canImport(UIKit)
-import UIKit
-#elseif canImport(AppKit)
+#if canImport(AppKit)
 import AppKit
 #endif
 
@@ -58,6 +56,9 @@ struct ContentView: View {
     }
     
     @Environment(\.scenePhase) private var scenePhase
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     @State private var libraryIndex = LibraryViewModel.shared
     @State private var currentTab: AppTab? = .movies
     // ViewModels live here so switching tabs doesn't discard scan results.
@@ -74,8 +75,7 @@ struct ContentView: View {
     @AppStorage(UserDefaults.library)
     private var libraries: [String] = []
 
-    @Environment(WindowState.self)
-    private var state
+    @State private var state = WindowState()
 
     var body: some View {
         @Bindable var agentTools = agentTools
@@ -107,6 +107,7 @@ struct ContentView: View {
             }
             // View ▸ Movies / TV Shows / Music (see `ArthubCommands`).
             .focusedSceneValue(\.selectedTab, $currentTab)
+            .environment(state)
     }
 }
 
@@ -114,8 +115,8 @@ extension ContentView {
     
     @ViewBuilder
     func NavigationView() -> some View {
-        #if canImport(UIKit)
-        if UIDevice.isIPhone {
+        #if os(iOS)
+        if horizontalSizeClass == .compact {
             NavigationTabView()
         } else {
             NavigationListView()
@@ -127,7 +128,18 @@ extension ContentView {
     
     @ViewBuilder
     func NavigationTabView() -> some View {
-        TabView(selection: $currentTab){
+        let tabSelection = Binding<AppTab?>(
+            get: {
+                if case .library = currentTab { return .files }
+                return currentTab
+            },
+            set: { currentTab = $0 }
+        )
+        let library: String? = {
+            if case .library(let library) = currentTab { return library }
+            return nil
+        }()
+        TabView(selection: tabSelection) {
             NavigationStack { MoviesView(viewModel: moviesViewModel) }.tag(AppTab.movies)
                 .tabItem {
                     Text(AppTab.movies.localizedName)
@@ -148,7 +160,8 @@ extension ContentView {
                 }
 
 
-            NavigationStack { LibraryView(library: nil) }.tag(AppTab.files)
+            NavigationStack { LibraryView(library: library).id(library) }
+                .tag(AppTab.files)
                 .tabItem { Label("Files", systemImage: "folder") }
 
             NavigationStack { SettingsView() }.tag(AppTab.settings)
