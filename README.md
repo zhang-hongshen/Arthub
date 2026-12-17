@@ -2,15 +2,14 @@
 
 <p align="center"><img src="logo.png" alt="Arthub" width="160" /></p>
 
-Native macOS media library and player for movies, TV shows and music, with automatic metadata matching.
+A clean media library and player for your movies, TV shows, and music.
 
 ## Features
 
-- Organize movies, TV shows and music with automatic metadata matching and artwork.
-- Group multiple files for the same movie or episode into selectable versions.
-- Play video and audio with subtitles, synchronized lyrics and saved watch progress.
-- Browse local and remote folders, search the library, and retain metadata for offline media.
-- Expose media-library tools to local AI agents through MCP.
+- Organize movies, TV shows, and music automatically with matched metadata and artwork.
+- Group multiple versions of the same movie or episode and switch versions effortlessly.
+- Play local, SMB, and WebDAV media with subtitles, synchronized lyrics, and saved watch progress.
+- Search dialogue inside subtitles and jump straight to the matching scene.
 
 ## Requirements
 
