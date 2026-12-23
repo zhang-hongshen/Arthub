@@ -24,7 +24,7 @@ A clean media library and player for your movies, TV shows, and music.
 2. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Arthub/master/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Arthub/main/install.sh | sh
    ```
 
 ## License
