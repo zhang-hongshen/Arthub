@@ -17,15 +17,15 @@ A clean media library and player for your movies, TV shows, and music.
 
 ## Installation
 
-1. **Download from GitHub Releases**
-
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Arthub/releases), open it, and move Arthub to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
-
-2. **Install via curl**
+1. **Install via curl**
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Arthub/main/install.sh | sh
    ```
+
+2. **Download from GitHub Releases**
+
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Arthub/releases), open it, and move Arthub to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
 
 ## License
 
