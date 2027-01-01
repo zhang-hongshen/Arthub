@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO="zhang-hongshen/Arthub"
+REPO="zhang-hongshen/Laurel"
 APP_NAME="Laurel"
 DMG_SEP="_"
 MIN_MACOS=14

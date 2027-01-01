@@ -20,12 +20,12 @@ A clean media library and player for your movies, TV shows, and music.
 1. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Arthub/main/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Laurel/main/install.sh | sh
    ```
 
 2. **Download from GitHub Releases**
 
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Arthub/releases), open it, and move Laurel to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Laurel/releases), open it, and move Laurel to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
 
 ## License
 

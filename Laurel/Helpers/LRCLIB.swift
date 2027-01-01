@@ -70,7 +70,7 @@ enum LRCLIB {
         let url = URL(string: "https://lrclib.net/api")!.appending(path: endpoint).appending(queryItems: query)
         var request = URLRequest(url: url, timeoutInterval: 15)
         // LRCLIB asks clients to name themselves.
-        request.setValue("Laurel (https://github.com/zhang-hongshen/Arthub)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Laurel (https://github.com/zhang-hongshen/Laurel)", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         switch (response as? HTTPURLResponse)?.statusCode {
         case 200: return try JSONDecoder().decode(Response.self, from: data)
